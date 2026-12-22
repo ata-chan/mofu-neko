@@ -1050,6 +1050,22 @@
   .js-reveal .day-grid .day-panel.reveal:nth-child(3){transition-delay:.18s}
   .js-reveal .day-grid .day-panel.reveal:nth-child(4){transition-delay:.27s}
 
+  /* compact phone header: trim the bar's own padding and the space above the
+     cover, while keeping every header control at a ~44px tap height */
+  @media (max-width:640px){
+    .pillbar{padding:1px 3px 1px 12px;gap:4px}
+    .pill-title{min-height:44px}
+    .bgm-btn{min-height:44px;padding-top:0;padding-bottom:0}
+    .bgm-more{width:36px;height:44px}
+    .menu-btn{width:44px;height:44px}
+    .hero{padding-top:calc(54px + env(safe-area-inset-top,0px))}
+    section{scroll-margin-top:calc(54px + env(safe-area-inset-top,0px))}
+  }
+  @media (max-width:560px){
+    .pillbar{padding-left:10px}
+    .bgm-more{width:34px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
@@ -1872,7 +1888,7 @@
   function savePref(){
     try {
       window.localStorage.setItem('mofumofu-sound-pref',
-        JSON.stringify({ sound: !!on, volume: TARGET }));
+        JSON.stringify({ enabled: !!on, volume: TARGET }));
     } catch (e) { /* storage unavailable: the choice just is not remembered */ }
   }
 
@@ -2138,7 +2154,7 @@
     var raw = window.localStorage.getItem(PREF_KEY);
     if (raw){
       var pref = JSON.parse(raw);
-      if (pref && typeof pref.enabled === 'boolean') prevSound = pref.enabled;
+      if (pref && typeof pref.sound === 'boolean') prevSound = pref.sound;
       if (pref && typeof pref.volume === 'number' && isFinite(pref.volume)){
         prevVolume = Math.min(1, Math.max(0, pref.volume));
       }
@@ -2177,7 +2193,7 @@
       var volume = (window.mofumofuBgm && window.mofumofuBgm.volume)
         ? window.mofumofuBgm.volume() : prevVolume;
       window.localStorage.setItem(PREF_KEY,
-        JSON.stringify({ sound: !!withSound, volume: volume }));
+        JSON.stringify({ enabled: !!withSound, volume: volume }));
     } catch (e) { /* storage unavailable: the choice just is not remembered */ }
   }
   var behind = document.querySelectorAll('header.pillbar, main, footer');
